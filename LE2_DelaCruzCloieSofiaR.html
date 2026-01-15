@@ -1,0 +1,93 @@
+<!--
+=====================================================
+   Programmer Name: Cloie Sofia R. Dela Cruz
+   Date Created: January 12, 2026
+   Problem Description: HTML structure for FLAMES form page
+===================================================== 
+-->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FLAMES</title>
+    <link rel="stylesheet" href="LE2_DelaCruzCloieSofiaR.css">
+    <link rel="icon" type="image/png" href="assets/images/logo2.png">
+</head>
+
+<body class="cosmic">
+  <!-- Overlay used to darken the background and improve readability -->
+  <div class="overlay"></div>
+
+  <!-- Main container holding the entire page content -->
+  <main class="stage">
+    <h1 class="title">Your fate is written in the stars...</h1>
+
+     <!-- FLAMES input form-->
+    <form class="panel" action="LE2_DelaCruzCloieSofiaR.php" method="post">
+
+      <!--Custom submit button styled as a tarot card-->
+      <button class="tarot-submit" type="submit">
+      <div class="tarot-card">
+        <div class="tarot-inner">
+          <!-- Tarot card image with animation -->
+          <img class="tarot-og tarot-animate" src="assets/images/Hover1.png" alt="Blank Card">
+        </div>
+      </div>
+    </button>
+
+    <!-- Row for name inputs -->
+      <div class="row">
+        <div class="field">
+          <!-- First person's name -->
+          <label>Your True Name</label>
+          <input type="text" id="name1" name="name1" required>
+        </div>
+
+        <div class="field">
+          <!-- Second person's name -->
+          <label>Their True Name</label>
+          <input type="text" id="name2" name="name2" required>
+        </div>
+      </div>
+
+      <!-- Row for birthday inputs -->
+      <div class="row">
+        <div class="field">
+          <!-- First person's birthday -->
+          <label>Your Birthday</label>
+          <input type="date" id="bday1" name="bday1" required>
+        </div>
+
+        <div class="field">
+          <!-- Second person's birthday -->
+          <label>Their Birthday</label>
+          <input type="date" id="bday2" name="bday2" required>
+        </div>
+      </div>
+    </form>
+  </main>
+</body>
+
+<script>
+  // Select the form and submit button
+  const form = document.querySelector("form.panel");
+  const submitBtn = document.querySelector(".tarot-submit");
+  // Store all required input fields
+  const fields = ["name1","name2","bday1","bday2"].map(id => document.getElementById(id));
+
+  /*
+    Checks if all input fields are filled.
+    If yes, adds a visual glow to the tarot card.
+  */
+  function updateReady(){
+    const ready = fields.every(el => el && el.value.trim() !== "");
+    submitBtn.classList.toggle("tarot-ready", ready);
+  }
+
+  // Monitor user input in all fields
+  fields.forEach(el => el.addEventListener("input", updateReady));
+  // Initial check on page load
+  updateReady();
+</script>
+
+</html>
